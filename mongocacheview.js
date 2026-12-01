@@ -53,10 +53,6 @@ while(true){
         mb = 1024*1024
         collStats = db.getCollection(collInfo.coll).stats({scale: mb, indexDetails: true})
 
-        if (collInfo.coll.startsWith('system.')) {
-            continue;
-        }
-
         if(collStats.hasOwnProperty("codeName") && collStats["codeName"] == "CommandNotSupportedOnView"){
             // stats not supported on view
             continue;
